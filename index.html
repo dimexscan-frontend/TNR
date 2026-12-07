@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thunder (TNR) — BSC BEP-20 Utility &amp; Rewards Token</title>
+  <title>Thunder (TNR) — BSC BEP-20 Utility, Mining &amp; Ecosystem Token</title>
   <link rel="icon" href="https://raw.githubusercontent.com/dimexscan-frontend/TNR/main/tnrlogo.jpg" />
   <style>
     :root {
@@ -43,7 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 9, 20, 0.9);
+      background: rgba(5, 9, 20, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -86,14 +86,15 @@
 
     nav {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       transition: color 0.2s;
     }
@@ -107,7 +108,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
@@ -151,22 +152,24 @@
     }
 
     section {
-      padding: 26px 0;
+      padding: 24px 0;
     }
 
     .sec-head {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 18px;
+      max-width: 720px;
+      margin: 0 auto 16px;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       background: rgba(56, 189, 248, 0.12);
       color: var(--cyan);
@@ -175,19 +178,41 @@
     }
 
     .sec-head h2 {
-      font-size: clamp(23px, 3.6vw, 34px);
+      font-size: clamp(22px, 3.5vw, 32px);
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .sec-head p {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
-    /* Hero with Full-Bleed Banner */
+    /* Icon Logo Box */
+    .icon-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* Hero */
     .hero {
-      padding: 16px 0 24px;
+      padding: 14px 0 20px;
     }
 
     .banner-box {
@@ -196,7 +221,7 @@
       overflow: hidden;
       border: 1.5px solid var(--gold-border);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: #091022;
     }
 
@@ -212,14 +237,14 @@
       background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2));
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
     }
 
     .hero-content h1 {
-      font-size: clamp(26px, 4.2vw, 42px);
+      font-size: clamp(25px, 4vw, 40px);
       font-weight: 900;
       line-height: 1.18;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-content h1 .hl {
@@ -230,19 +255,14 @@
 
     .hero-content p {
       color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 14px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
     .bal-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
       font-weight: 700;
       color: var(--cyan);
@@ -250,6 +270,13 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 6px 12px;
       border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
@@ -263,11 +290,14 @@
       background: rgba(5, 9, 20, 0.65);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .metric-box .num {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--gold);
       white-space: nowrap;
@@ -278,23 +308,28 @@
       color: var(--muted);
     }
 
-    /* About, Mission, Vision */
+    /* Grids & Cards */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
     }
 
     .card {
       background: linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .card h3 {
       font-size: 17px;
-      margin-bottom: 6px;
       color: var(--gold);
     }
 
@@ -303,26 +338,29 @@
       font-size: 13.5px;
     }
 
-    /* Token Details Card */
+    /* Token Card */
     .token-panel {
       background: linear-gradient(145deg, #0d172e, #080f20);
       border: 1.5px solid var(--gold-border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .token-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .spec-item {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .spec-item .k {
@@ -333,9 +371,9 @@
     }
 
     .spec-item .v {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 2px;
       color: var(--text);
       white-space: nowrap;
     }
@@ -363,74 +401,86 @@
       word-break: break-all;
     }
 
-    /* How Coin Launches */
-    .launch-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    /* Tokenomics Bars */
+    .alloc-row {
+      margin-bottom: 12px;
     }
 
-    .step-card {
+    .alloc-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .alloc-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .alloc-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .alloc-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+    }
+
+    /* Launch & Roadmap */
+    .step-card, .phase-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-    }
-
-    .step-num {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #070b14;
-      background: var(--cyan);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .step-card h4 {
-      font-size: 15.5px;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* Roadmap */
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .phase-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
     }
 
     .phase-card.active {
       border-color: var(--gold);
     }
 
+    .step-head, .phase-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #070b14;
+      background: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+
     .phase-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--gold);
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid var(--gold-border);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 3px;
     }
 
-    .phase-card h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
+    .step-card h4, .phase-card h3 {
+      font-size: 16px;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .phase-card ul {
@@ -438,12 +488,12 @@
     }
 
     .phase-card li {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
-      padding: 4px 0;
+      padding: 3px 0;
       display: flex;
       align-items: flex-start;
-      gap: 7px;
+      gap: 6px;
     }
 
     .phase-card li::before {
@@ -452,10 +502,46 @@
       font-size: 12px;
     }
 
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 16px 13px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 18px 0;
+      padding: 16px 0;
       margin-top: 10px;
       text-align: center;
       color: var(--muted);
@@ -526,11 +612,13 @@
       <button class="menu-toggle" id="menuBtn" aria-label="Menu">☰</button>
 
       <nav id="navMenu">
-        <a href="#about">About Us</a>
+        <a href="#about">About</a>
         <a href="#token-card">Token Card</a>
-        <a href="#launch">Coin Launch</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#launch">Launch</a>
         <a href="#roadmap">Roadmap</a>
-        <button class="btn btn-gold" onclick="addTnrToWallet()">⚡ Add TNR to Wallet</button>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-gold" onclick="addTnrToWallet()">⚡ Add TNR</button>
       </nav>
     </div>
   </header>
@@ -543,32 +631,41 @@
       </div>
 
       <div class="hero-content">
-        <span class="badge">BEP-20 • BNB Smart Chain (BSC)</span>
+        <span class="badge">⚡ BEP-20 • BNB Smart Chain (BSC)</span>
         <h1>Fast &amp; Scalable Utility with <span class="hl">Thunder (TNR)</span></h1>
         <p>
-          Thunder (TNR) is a BEP-20 token on BNB Smart Chain built for rapid transfers, capped mint-mining rewards, staking, and multi-platform liquidity.
+          Thunder (TNR) is a BEP-20 token on BNB Smart Chain built for instant transfers, capped mint-mining rewards, staking, and multi-platform liquidity.
         </p>
 
-        <div class="bal-pill" id="liveBalanceText">Wallet TNR Balance: Tap Check Balance to view</div>
+        <div class="bal-pill" id="liveBalanceText">👛 Wallet TNR Balance: Tap Check Balance to view</div>
 
         <div class="hero-actions">
           <button class="btn btn-gold" onclick="addTnrToWallet()">⚡ Add TNR to Wallet</button>
           <button class="btn btn-outline" onclick="checkTnrBalance()">💰 Check TNR Balance</button>
-          <a href="#token-card" class="btn btn-outline">Token Card</a>
+          <a href="#token-card" class="btn btn-outline">🪙 Token Card</a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric-box">
-            <div class="num">10 Crore (100M)</div>
-            <div class="lbl">Initial Supply</div>
+            <div class="icon-logo">🪙</div>
+            <div>
+              <div class="num">10 Crore (100M)</div>
+              <div class="lbl">Initial Supply</div>
+            </div>
           </div>
           <div class="metric-box">
-            <div class="num">100 Crore (1B)</div>
-            <div class="lbl">Max Supply</div>
+            <div class="icon-logo">🚀</div>
+            <div>
+              <div class="num">100 Crore (1B)</div>
+              <div class="lbl">Max Supply</div>
+            </div>
           </div>
           <div class="metric-box">
-            <div class="num">BSC • 18 Decimals</div>
-            <div class="lbl">Network &amp; Precision</div>
+            <div class="icon-logo">⛓️</div>
+            <div>
+              <div class="num">BSC • 18 Decimals</div>
+              <div class="lbl">Network &amp; Precision</div>
+            </div>
           </div>
         </div>
       </div>
@@ -579,28 +676,37 @@
   <section id="about">
     <div class="container">
       <div class="sec-head">
-        <span class="badge">Overview</span>
+        <span class="badge">🛡️ Core Identity</span>
         <h2>About Us, Mission &amp; Vision</h2>
-        <p>Transparent smart contract governance and fast utility on BNB Smart Chain.</p>
+        <p>Transparent smart contract governance and high-speed utility on BNB Smart Chain.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>About Us</h3>
+          <div class="card-top">
+            <div class="icon-logo">⚡</div>
+            <h3>About Us</h3>
+          </div>
           <p>
-            Thunder (TNR) is a BEP-20 token designed for fast transfers, DApp integrations, and rewards with low transaction fees on BNB Smart Chain.
+            Thunder (TNR) is a BEP-20 token designed for fast peer-to-peer transfers, DApp integrations, and rewards with low transaction fees on BNB Smart Chain.
           </p>
         </div>
 
         <div class="card">
-          <h3>Our Mission</h3>
+          <div class="card-top">
+            <div class="icon-logo">🎯</div>
+            <h3>Our Mission</h3>
+          </div>
           <p>
-            To provide a fast, reliable token supporting direct transfers, controlled mint-mining, staking rewards, and smooth Web3 wallet usage.
+            To deliver a fast, reliable token supporting direct transfers, controlled mint-mining, staking rewards, and smooth Web3 wallet interactions.
           </p>
         </div>
 
         <div class="card">
-          <h3>Our Vision</h3>
+          <div class="card-top">
+            <div class="icon-logo">🌐</div>
+            <h3>Our Vision</h3>
+          </div>
           <p>
             To expand Thunder (TNR) across decentralized exchanges, reward portals, and Web3 ecosystems within a strict 100 Crore supply cap.
           </p>
@@ -613,7 +719,7 @@
   <section id="token-card">
     <div class="container">
       <div class="sec-head">
-        <span class="badge">Token Specifications</span>
+        <span class="badge">🪙 Contract Specifications</span>
         <h2>Thunder (TNR) Coin Card</h2>
         <p>Official token details for importing Thunder (TNR) into any BSC Web3 wallet.</p>
       </div>
@@ -621,35 +727,56 @@
       <div class="token-panel">
         <div class="token-grid">
           <div class="spec-item">
-            <div class="k">Token Name</div>
-            <div class="v gold">Thunder</div>
+            <div class="icon-logo">🏷️</div>
+            <div>
+              <div class="k">Token Name</div>
+              <div class="v gold">Thunder</div>
+            </div>
           </div>
           <div class="spec-item">
-            <div class="k">Symbol</div>
-            <div class="v">TNR</div>
+            <div class="icon-logo">⚡</div>
+            <div>
+              <div class="k">Symbol</div>
+              <div class="v">TNR</div>
+            </div>
           </div>
           <div class="spec-item">
-            <div class="k">Decimals</div>
-            <div class="v">18</div>
+            <div class="icon-logo">🔢</div>
+            <div>
+              <div class="k">Decimals</div>
+              <div class="v">18</div>
+            </div>
           </div>
           <div class="spec-item">
-            <div class="k">Network</div>
-            <div class="v">BSC (BNB Smart Chain)</div>
+            <div class="icon-logo">🔗</div>
+            <div>
+              <div class="k">Network</div>
+              <div class="v">BSC (BNB Smart Chain)</div>
+            </div>
           </div>
           <div class="spec-item">
-            <div class="k">Initial Supply</div>
-            <div class="v">100,000,000 TNR (10 Cr)</div>
+            <div class="icon-logo">📦</div>
+            <div>
+              <div class="k">Initial Supply</div>
+              <div class="v">100,000,000 TNR (10 Cr)</div>
+            </div>
           </div>
           <div class="spec-item">
-            <div class="k">Max Supply</div>
-            <div class="v">1,000,000,000 TNR (100 Cr)</div>
+            <div class="icon-logo">🔒</div>
+            <div>
+              <div class="k">Max Supply</div>
+              <div class="v">1,000,000,000 TNR (100 Cr)</div>
+            </div>
           </div>
         </div>
 
         <div class="contract-bar">
-          <div>
-            <div style="font-size:11.5px;color:var(--muted);margin-bottom:3px;">Token Contract Address (BSC)</div>
-            <div class="contract-addr" id="tnrContractText">0x924da05037a5EB53458d0bBf7e912cCeE688995d</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="icon-logo">📄</div>
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:2px;">Token Contract Address (BSC)</div>
+              <div class="contract-addr" id="tnrContractText">0x924da05037a5EB53458d0bBf7e912cCeE688995d</div>
+            </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-outline" onclick="copyContractAddress()">📋 Copy Address</button>
@@ -660,37 +787,116 @@
     </div>
   </section>
 
+  <!-- Tokenomics & Key Features -->
+  <section id="tokenomics">
+    <div class="container">
+      <div class="sec-head">
+        <span class="badge">📊 Supply &amp; Utility</span>
+        <h2>Tokenomics &amp; Core Features</h2>
+        <p>Structured supply cap with controlled mint-mining and broad Web3 compatibility.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <div class="icon-logo">📈</div>
+            <h3>Supply Structure</h3>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-meta">
+              <span>Initial Allocation (Recipient)</span>
+              <span>10 Cr (10%)</span>
+            </div>
+            <div class="alloc-bar">
+              <div class="alloc-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-meta">
+              <span>Capped Mint-Mining Reserve</span>
+              <span>90 Cr (90%)</span>
+            </div>
+            <div class="alloc-bar">
+              <div class="alloc-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+          <p style="margin-top:8px;">Total hard cap is fixed at 100 Crore (1,000,000,000 TNR).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="icon-logo">🔄</div>
+            <h3>Transfers &amp; DeFi</h3>
+          </div>
+          <p>
+            Supports standard BEP-20 transfers, approvals, liquidity pool supply, and DApp integrations across BSC wallets and swap platforms.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div class="icon-logo">⛏️</div>
+            <h3>Controlled Minting</h3>
+          </div>
+          <p>
+            Owner-controlled mint/mine functions allow issuing tokens up to the 100 Crore maximum limit without exceeding hard cap rules.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- How Coin Launches -->
   <section id="launch">
     <div class="container">
       <div class="sec-head">
-        <span class="badge">Launch Flow</span>
+        <span class="badge">🚀 Launch Flow</span>
         <h2>How Thunder (TNR) Launches</h2>
         <p>Rollout steps from contract deployment to active market liquidity.</p>
       </div>
 
-      <div class="launch-steps">
+      <div class="grid-4">
         <div class="step-card">
-          <span class="step-num">STEP 01</span>
-          <h4>Contract Deployment</h4>
+          <div class="step-head">
+            <div class="icon-logo">🛠️</div>
+            <div>
+              <span class="step-num">STEP 01</span>
+              <h4>Contract Deployment</h4>
+            </div>
+          </div>
           <p>Deployed on BSC with 10 Crore initial supply sent directly to the designated recipient wallet.</p>
         </div>
 
         <div class="step-card">
-          <span class="step-num">STEP 02</span>
-          <h4>Explorer Verification</h4>
+          <div class="step-head">
+            <div class="icon-logo">✅</div>
+            <div>
+              <span class="step-num">STEP 02</span>
+              <h4>Explorer Verification</h4>
+            </div>
+          </div>
           <p>Contract source code verified on BscScan for full supply, balance, and transfer transparency.</p>
         </div>
 
         <div class="step-card">
-          <span class="step-num">STEP 03</span>
-          <h4>DEX Liquidity Setup</h4>
+          <div class="step-head">
+            <div class="icon-logo">💧</div>
+            <div>
+              <span class="step-num">STEP 03</span>
+              <h4>DEX Liquidity Setup</h4>
+            </div>
+          </div>
           <p>Liquidity pools added on PancakeSwap for instant swaps, liquidity supply, and trading.</p>
         </div>
 
         <div class="step-card">
-          <span class="step-num">STEP 04</span>
-          <h4>Mining &amp; Ecosystem Use</h4>
+          <div class="step-head">
+            <div class="icon-logo">⚙️</div>
+            <div>
+              <span class="step-num">STEP 04</span>
+              <h4>Mining &amp; Ecosystem Use</h4>
+            </div>
+          </div>
           <p>Capped mint-mining (up to 100 Crore max supply), staking vaults, and partner DApp utilities.</p>
         </div>
       </div>
@@ -701,51 +907,71 @@
   <section id="roadmap">
     <div class="container">
       <div class="sec-head">
-        <span class="badge">Milestones</span>
+        <span class="badge">🗺️ Milestones</span>
         <h2>Thunder (TNR) Roadmap</h2>
         <p>Phased milestones for Thunder growth and ecosystem utility.</p>
       </div>
 
-      <div class="roadmap-grid">
+      <div class="grid-4">
         <div class="phase-card active">
-          <span class="phase-tag">Phase 1 • Launch</span>
-          <h3>Foundation &amp; Branding</h3>
+          <div class="phase-head">
+            <div class="icon-logo">🔥</div>
+            <div>
+              <span class="phase-tag">Phase 1 • Launch</span>
+              <h3>Foundation</h3>
+            </div>
+          </div>
           <ul>
-            <li>Thunder (TNR) BEP-20 Contract on BSC</li>
-            <li>10 Crore Initial Supply Distribution</li>
-            <li>Official Thunder Website &amp; Banner</li>
-            <li>Wallet Import &amp; Balance Check</li>
+            <li>Thunder (TNR) BEP-20 on BSC</li>
+            <li>10 Crore Initial Allocation</li>
+            <li>Official Website &amp; Banner</li>
+            <li>Wallet Import &amp; Balance</li>
           </ul>
         </div>
 
         <div class="phase-card">
-          <span class="phase-tag">Phase 2 • Market</span>
-          <h3>Liquidity &amp; Listings</h3>
+          <div class="phase-head">
+            <div class="icon-logo">🌊</div>
+            <div>
+              <span class="phase-tag">Phase 2 • Market</span>
+              <h3>Liquidity &amp; Listings</h3>
+            </div>
+          </div>
           <ul>
-            <li>BscScan Contract Verification</li>
-            <li>PancakeSwap Liquidity Pool Launch</li>
-            <li>Community Campaigns &amp; Growth</li>
-            <li>Market Tracker Submissions</li>
+            <li>BscScan Verification</li>
+            <li>PancakeSwap Liquidity Pool</li>
+            <li>Community Campaigns</li>
+            <li>Tracker Submissions</li>
           </ul>
         </div>
 
         <div class="phase-card">
-          <span class="phase-tag">Phase 3 • Utility</span>
-          <h3>Mining &amp; Platform Use</h3>
+          <div class="phase-head">
+            <div class="icon-logo">💎</div>
+            <div>
+              <span class="phase-tag">Phase 3 • Utility</span>
+              <h3>Mining &amp; Staking</h3>
+            </div>
+          </div>
           <ul>
-            <li>Capped Mint-Mining &amp; Staking</li>
-            <li>DApp &amp; Reward Ecosystem Utility</li>
+            <li>Capped Mint-Mining Flow</li>
+            <li>Staking &amp; Reward Utility</li>
             <li>Multi-Wallet Support</li>
-            <li>Partner Integrations</li>
+            <li>Partner DApp Integrations</li>
           </ul>
         </div>
 
         <div class="phase-card">
-          <span class="phase-tag">Phase 4 • Scale</span>
-          <h3>Ecosystem Expansion</h3>
+          <div class="phase-head">
+            <div class="icon-logo">🌍</div>
+            <div>
+              <span class="phase-tag">Phase 4 • Scale</span>
+              <h3>Ecosystem Growth</h3>
+            </div>
+          </div>
           <ul>
-            <li>Expanded Exchange &amp; Swap Reach</li>
-            <li>Web3 Tools &amp; Analytics</li>
+            <li>Broader Exchange Reach</li>
+            <li>Web3 Tools &amp; Dashboards</li>
             <li>Strategic Partnerships</li>
             <li>Community Governance</li>
           </ul>
@@ -754,10 +980,51 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="badge">❓ Quick Answers</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions about Thunder (TNR) supply, wallets, and usage.</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>⚡ What are the Initial Supply and Max Supply of Thunder (TNR)?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-a">
+          Thunder (TNR) starts with 10 Crore (100,000,000 TNR) sent to the designated recipient wallet at deployment, with a maximum hard cap of 100 Crore (1,000,000,000 TNR).
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>👛 How do I add TNR to MetaMask, Trust Wallet, or SafePal?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-a">
+          Open this page inside your Web3 wallet browser on BNB Smart Chain (BSC) and tap "Add TNR to Wallet", or copy the contract address (0x924da05037a5EB53458d0bBf7e912cCeE688995d) and import it manually with 18 decimals.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>🔄 Can TNR be transferred and used in DeFi / pools?</span>
+          <span>+</span>
+        </button>
+        <div class="faq-a">
+          Yes. Thunder (TNR) follows BEP-20 standards on BSC, supporting direct wallet transfers, approvals, liquidity pools, and DApp integrations.
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p>Thunder (TNR) • BNB Smart Chain (BEP-20)</p>
+      <p>⚡ Thunder (TNR) • BNB Smart Chain (BEP-20)</p>
     </div>
   </footer>
 
@@ -778,6 +1045,10 @@
       t.textContent = msg;
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
     }
 
     async function copyContractAddress() {
@@ -879,7 +1150,7 @@
         const frac = (wei % unit).toString().padStart(18, "0").slice(0, 4).replace(/0+$/, "");
         const formatted = frac ? (whole + "." + frac) : whole;
 
-        balEl.textContent = "TNR Balance: " + Number(formatted).toLocaleString() + " TNR";
+        balEl.textContent = "👛 TNR Balance: " + Number(formatted).toLocaleString() + " TNR";
         showToast("Balance updated: " + formatted + " TNR");
       } catch (err) {
         showToast(err && err.message ? err.message : "Unable to fetch TNR balance.");
